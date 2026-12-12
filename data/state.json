@@ -6237,7 +6237,8 @@
           "location": "Zürich, Switzerland",
           "missed_runs": 1,
           "requirement": "unknown",
-          "status": "neu",
+          "status": "kein interesse",
+          "status_changed_at": "2026-12-12T08:57:51.810Z",
           "title": "Chief Financial Officer"
         },
         "77585cf06120e313": {
