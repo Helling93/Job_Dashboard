@@ -14865,7 +14865,8 @@
           "location": "Rheinmetall Air Defence AG | Zürich",
           "missed_runs": 1,
           "requirement": "degree",
-          "status": "neu",
+          "status": "kein interesse",
+          "status_changed_at": "2026-12-12T08:58:50.081Z",
           "title": "Embedded Software Entwickler (m/w/d)"
         },
         "1c0d800f1c13fb0e": {
