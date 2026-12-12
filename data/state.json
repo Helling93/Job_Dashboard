@@ -15606,7 +15606,8 @@
           "location": "Rheinmetall Air Defence AG | Zürich",
           "missed_runs": 1,
           "requirement": "degree",
-          "status": "neu",
+          "status": "kein interesse",
+          "status_changed_at": "2026-12-12T09:01:05.927Z",
           "title": "Senior Project Manager (m/w/d)"
         },
         "5d1b7b441d176e6c": {
