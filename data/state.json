@@ -16752,7 +16752,8 @@
           "location": "Rheinmetall Air Defence AG | Zürich",
           "missed_runs": 1,
           "requirement": "degree",
-          "status": "neu",
+          "status": "kein interesse",
+          "status_changed_at": "2026-12-12T08:59:17.545Z",
           "title": "Elektroingenieur Airburst System (m/w/d)"
         },
         "db06dcc4b2db4d64": {
