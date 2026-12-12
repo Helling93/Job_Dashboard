@@ -523,23 +523,41 @@ companies:
       location_contains: ["Winterthur"]
       exclude_title_contains: ["INITIATIV"]
 
-  # Bosch (Stellenportal Deutschland, Next.js): die Filter stecken in der URL
-  # (Standorte Garching/München-Mitte/München-Neuperlach/München,
-  # Berufserfahrene, Arbeitsbereiche Technik/Ingenieurwesen sowie Forschung,
-  # Voraus- und Technologieentwicklung). Die Trefferliste wird clientseitig
-  # nachgeladen, daher method: playwright. Jede Job-Karte ist selbst ein
-  # <a href="/job/...">. Der Standort-Text enthält das Label "Standort:".
+  # Verity (Zürich, autonome Indoor-Drohnen): verity.net/careers bettet das
+  # Breezy-HR-Board ein, das serverseitig gerendert ist - daher direkt
+  # verity-ag.breezy.hr per requests.
+  - name: "Verity"
+    country: CH
+    url: "https://verity-ag.breezy.hr/"
+    list_selector: "li.position"
+    title_selector: "h2"
+    link_selector: "a"
+    link_attr: "href"
+    location_selector: "li.location span"
+    filters:
+      exclude_title_contains: ["Spontaneous Application"]
+
+  # Bosch (Karriereportal jobs.bosch.com, seit 12/2026 - jobs.bosch.de ist
+  # 404): Filter in der URL (Deutschland, Arbeitsbereich Technik/
+  # Ingenieurwesen, Berufserfahrene). Der Standort-Parameter filtert nur im
+  # Browser und kennt nur einen Ort, daher deutschlandweit holen und den
+  # Raum München über global_region_contains filtern. Die Liste zeigt 8
+  # Treffer, der Button "Alle Jobs anzeigen" lädt den Rest (deutschlandweit
+  # ~35 im Dez. 2026). Kein "pages=N" in der URL: ist N größer als nötig,
+  # zeigt die Seite 0 Treffer.
   - name: "Bosch (München)"
     country: DE   # Fallback fürs Dashboard, falls der Standort leer/generisch ist (Garching/München)
-    url: "https://jobs.bosch.de/?filter=locations.cityState%3AGarching+bei+M%C3%BCnchen_IN_+Bayern%2Clocations.cityState%3AM%C3%BCnchen-Mitte_IN_+Bayern%2Clocations.cityState%3AM%C3%BCnchen-Neuperlach_IN_+Bayern%2Clocations.cityState%3AM%C3%BCnchen_IN_+Bayern%2CentryLevel%3ABerufserfahrene%2CjobField%3ATechnik%2FIngenieurwesen%2CjobField%3AForschung_IN_+Voraus-+und+Technologieentwicklung"
+    url: "https://jobs.bosch.com/de/?country=de&functions=Technik%2C%20Ingenieurwesen&positionTypes=Berufserfahrene*r"
     method: playwright
-    base_url: "https://jobs.bosch.de"
-    list_selector: 'a[href^="/job/"]'
-    title_selector: "p.text-primary"
-    link_selector: "self"
+    dismiss_selector: 'button:has-text("Alles ablehnen")'   # Cookie-Banner fängt sonst den Klick ab
+    load_more_selector: ".M-JobSearchResultsGroup__loadMore button"
+    list_selector: "div.A-JobPanel"
+    title_selector: "h2.A-JobPanel__title"
+    link_selector: "a.A-JobPanel__header"
     link_attr: "href"
-    location_selector: "div.grid > div:nth-of-type(1) > div"
-    category_selector: "div.grid > div:nth-of-type(2) p:nth-of-type(2)"
+    location_selector: "i[title=locator] + dl dd.A-JobPanel__value"
+    category_selector: "i[title=briefcase] + dl dd.A-JobPanel__value"
+    date_selector: "i[title=calendar] + dl dd.A-JobPanel__value"
 
   # MAN Truck & Bus (SuccessFactors-Jobbörse, neue RMK-Oberfläche): Facetten
   # als JSON im URL-Parameter facetFilters - filter1 = Funktionsbereich
@@ -887,7 +905,7 @@ settings:
     - "Ismaning"
     - "Hallbergmoos"
     - "Freising"
-    - "Erding"
+    # Kein "Erding": trifft als Teilstring "Kusterdingen"/"Schwieberdingen" (Bosch)
     - "Dachau"
     - "Fürstenfeldbruck"
     - "Germering"

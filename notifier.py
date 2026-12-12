@@ -9,6 +9,7 @@ oder in Config-Dateien hinterlegt.
 from __future__ import annotations
 
 import logging
+from html import escape
 
 import requests
 
@@ -70,10 +71,10 @@ def notify_new_jobs(token: str, chat_id: str, new_jobs: list[dict]) -> bool:
 
     lines = [f"🆕 <b>{len(new_jobs)} neue Stelle(n) gefunden</b>", ""]
     for company, jobs in by_company.items():
-        lines.append(f"<b>{company}</b>")
+        lines.append(f"<b>{escape(company)}</b>")
         for job in jobs:
-            loc = f" – {job['location']}" if job.get("location") else ""
-            lines.append(f'• <a href="{job["link"]}">{job["title"]}</a>{loc}')
+            loc = f" – {escape(job['location'])}" if job.get("location") else ""
+            lines.append(f'• <a href="{escape(job["link"])}">{escape(job["title"])}</a>{loc}')
         lines.append("")
 
     text = "\n".join(lines).strip()
@@ -86,7 +87,7 @@ def notify_errors(token: str, chat_id: str, errors: dict[str, str]) -> bool:
 
     lines = [f"⚠️ <b>{len(errors)} Firma/Firmen konnten nicht gescraped werden</b>", ""]
     for company, message in errors.items():
-        lines.append(f"<b>{company}</b>: {message}")
+        lines.append(f"<b>{escape(company)}</b>: {escape(message)}")
 
     text = "\n".join(lines)
     return all(_send(token, chat_id, chunk) for chunk in _chunk_text(text))
