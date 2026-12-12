@@ -17474,7 +17474,8 @@
           "link": "https://jobs.siemens.com/de_DE/externaljobs/JobDetail/530087",
           "location": "Mehrere Standorte",
           "requirement": "degree",
-          "status": "neu",
+          "status": "kein interesse",
+          "status_changed_at": "2026-12-12T09:04:56.562Z",
           "title": "Research Scientist – Large Language Models & Reasoning (f/m/d)"
         },
         "099e208d3937753b": {
