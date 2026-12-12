@@ -14793,7 +14793,8 @@
           "location": "Rheinmetall Air Defence AG | Zürich",
           "missed_runs": 1,
           "requirement": "degree",
-          "status": "neu",
+          "status": "interessant",
+          "status_changed_at": "2026-12-12T09:01:07.515Z",
           "title": "Systemingenieur Airburst System (m/w/d)"
         },
         "168c890bcf7cbaec": {
