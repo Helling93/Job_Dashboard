@@ -537,6 +537,94 @@ companies:
     filters:
       exclude_title_contains: ["Spontaneous Application"]
 
+  # Ascento (Zürich, Sicherheitsroboter): Breezy-HR-Board wie Verity.
+  - name: "Ascento"
+    country: CH
+    url: "https://ascento-ag.breezy.hr/"
+    list_selector: "li.position"
+    title_selector: "h2"
+    link_selector: "a"
+    link_attr: "href"
+    location_selector: "li.location span"
+    filters:
+      exclude_title_contains: ["Spontaneous Application", "General Application", "Initiativbewerbung"]
+
+  # SBB (Fachbereich Ingenieurwesen, Region Zürich ZH/AG/SH/ZG): die Liste lädt
+  # per JS aus jobfilter.results.json, daher playwright. Der Ort steht nur im
+  # Titel ("…, Zürich Altstetten / Work Smart"), Standort bleibt leer und die
+  # Region filtert schon die URL.
+  - name: "SBB"
+    country: CH
+    url: "https://company.sbb.ch/de/jobs-karriere/jobs/offene-stellen.html?topic=Ingenieurwesen&region=Z%C3%BCrich%20(ZH%2FAG%2FSH%2FZG)&startItem=1"
+    method: playwright
+    list_selector: "ul.mod_jobfilter_results li.mod_jobfilter_results_item"
+    title_selector: ".mod_jobfilter_results_link_title"
+    link_selector: "a.mod_jobfilter_results_link"
+    link_attr: "href"
+
+  # Kyburz (Embrach ZH, Elektrofahrzeuge): CMS-Seite ohne Jobportal, jede
+  # Stelle ist ein Textblock plus PDF-Link "Stellenbeschrieb …" - der PDF-Link
+  # ist das Job-Element, sein Text der Titel (inkl. "(pdf, … KB)"). Ohne
+  # Stellen steht dort "Zur Zeit haben wir keine offenen Stellen."
+  - name: "Kyburz"
+    country: CH
+    url: "https://kyburz-switzerland.ch/de/offene-stellen"
+    list_selector: "a.c-library__link"
+    title_selector: "self"
+    link_selector: "self"
+    link_attr: "href"
+    no_results_selector: '.text_standard p:-soup-contains("keine offenen Stellen")'
+
+  # Dufour Aerospace (Dübendorf/Visp, eVTOL): dufour.aero/about bettet das
+  # join.com-Widget ein, die Firmenseite auf join.com ist serverseitig gerendert
+  # (5 Stellen pro Seite, daher paginate). CSS-Klassen sind gehasht - nur
+  # Tags, Link-Muster und Icon-Namen als Selektoren. ":has(h3)" lässt die
+  # "Spontaneous application"-Kachel weg.
+  - name: "Dufour Aerospace"
+    country: CH
+    url: "https://join.com/companies/dufour?page={page}"
+    paginate: true
+    list_selector: 'a[href*="join.com/companies/dufour/"]:has(h3)'
+    title_selector: "h3"
+    link_selector: "self"
+    link_attr: "href"
+    location_selector: "span:has(> svg[name=LocationPinIcon])"
+    category_selector: "span:has(> svg[name=FolderIcon])"
+    no_results_selector: 'div:-soup-contains-own("any open positions at the moment")'
+
+  # RIVR (Zürich, Robotik, seit 2026 Amazon): Stellen nur im Amazon-Portal
+  # atoz.amazon (React-App, amazon.jobs leitet dorthin um). Suche "RIVR",
+  # Filter Schweiz/Zürich in der URL; 8 Treffer pro Seite, "Next page" wird
+  # durchgeklickt.
+  - name: "RIVR"
+    country: CH
+    url: "https://atoz.amazon/en-us/jobs/search?q=RIVR&filters=%5B%7B%22filterName%22%3A%22country%22%2C%22filterValues%22%3A%5B%22CHE%22%5D%7D%2C%7B%22filterName%22%3A%22city%22%2C%22filterValues%22%3A%5B%22Zurich%22%5D%7D%5D"
+    method: playwright
+    dismiss_selector: 'button:has-text("Continue without accepting")'
+    list_selector: 'li[data-testid^="job-card-"]'
+    title_selector: 'a[href*="/jobs/job/"]'
+    link_selector: 'a[href*="/jobs/job/"]'
+    link_attr: "href"
+    location_selector: '[data-testid="job-card-location"]'
+    date_selector: '[data-test-id="posted-chip"]'
+    next_page_selector: 'button[data-test-id="next-page"]'
+
+  # Voliro (Zürich, Inspektionsdrohnen): BambooHR-Karriereseite, per JS
+  # gerendert, daher playwright. CSS-Klassen sind gehasht - Struktur-Selektoren:
+  # je Stelle ein div im <section>, zweiter Block = Ort / Abteilung.
+  - name: "Voliro"
+    country: CH
+    url: "https://voliroar.bamboohr.com/careers"
+    method: playwright
+    list_selector: 'section > div:has(a[href^="/careers/"])'
+    title_selector: 'a[href^="/careers/"]'
+    link_selector: 'a[href^="/careers/"]'
+    link_attr: "href"
+    location_selector: ":scope > div:nth-of-type(2) > div:nth-of-type(1) p"
+    category_selector: ":scope > div:nth-of-type(2) > div:nth-of-type(2) p"
+    filters:
+      exclude_title_contains: ["Spontaneous Application"]
+
   # Bosch (Karriereportal jobs.bosch.com, seit 12/2026 - jobs.bosch.de ist
   # 404): Filter in der URL (Deutschland, Arbeitsbereich Technik/
   # Ingenieurwesen, Berufserfahrene). Der Standort-Parameter filtert nur im
