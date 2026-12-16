@@ -6228,7 +6228,8 @@
           "link": "https://apply.workable.com/destinusgroup/j/B3B879DC73/",
           "location": "Zürich,Zurich,Switzerland",
           "requirement": "degree",
-          "status": "neu",
+          "status": "kein interesse",
+          "status_changed_at": "2026-12-16T23:04:52.078Z",
           "title": "Supplier Development Engineer - Electronics"
         }
       },
